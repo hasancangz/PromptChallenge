@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Domain/Domain.csproj" />
+  <Project Path="Persistence/Persistence.csproj" Id="ccc27c6d-bbd9-4b00-ae8f-1c26e61e8c54" />
+  <Project Path="Presentaion/Presentation.csproj" Id="60c918b2-827f-40f1-93e4-f381f95059b7" />
+  <Project Path="PromptChallenge/PromptChallenge.csproj" />
+  <Project Path="PromptChallengeTest/PromptChallengeTest.csproj" Id="be4c5378-d0d4-40b1-8aa8-e44c4217eca8" />
+  <Project Path="Services/Services.csproj" Id="7b29bb00-f8bc-4844-9999-26cef5de6d87" />
+</Solution>
