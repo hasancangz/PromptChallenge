@@ -13,6 +13,7 @@ namespace Domain.Entities
 
         public IEnumerable<RefreshTokenSession>? RefreshTokenSessions { get; set; }
 
+     
 
 
     }

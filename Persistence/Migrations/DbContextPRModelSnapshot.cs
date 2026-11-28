@@ -56,6 +56,48 @@ namespace Persistence.Migrations
                     b.ToTable("EvaluvatedPrompts");
                 });
 
+            modelBuilder.Entity("Domain.Entities.PendingRegistration", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<DateTime>("ExpiredTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Token")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("Token")
+                        .IsUnique();
+
+                    b.HasIndex("Username")
+                        .IsUnique();
+
+                    b.ToTable("PendingRegistrations");
+                });
+
             modelBuilder.Entity("Domain.Entities.RefreshToken", b =>
                 {
                     b.Property<Guid>("Id")
@@ -162,6 +204,8 @@ namespace Persistence.Migrations
 
                     b.ComplexProperty(typeof(Dictionary<string, object>), "ChosenTechnologies", "Domain.Entities.UserProfile.ChosenTechnologies#ChosenTechnologs", b1 =>
                         {
+                            b1.IsRequired();
+
                             b1.Property<string>("BackendTechonolgy")
                                 .IsRequired()
                                 .ValueGeneratedOnAdd()

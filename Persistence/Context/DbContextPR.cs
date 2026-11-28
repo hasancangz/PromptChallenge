@@ -18,6 +18,8 @@ namespace Persistence.Context
 
         public DbSet<RefreshTokenSession> RefreshTokenSessions { get; set; }
 
+        public DbSet<PendingRegistration> PendingRegistrations { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

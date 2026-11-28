@@ -2,6 +2,7 @@
 using Domain.TechnologiesEnums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Microsoft.Identity.Client.NativeInterop;
 using Persistence.Converter;
 using System;
 using System.Collections.Generic;
@@ -34,8 +35,12 @@ namespace Persistence.EntityConfiguration
                 buildAction.Property(x => x.SQLTechnology).HasConversion(new ConverterEnumtoString<SqlTechnologies>()).HasDefaultValue(SqlTechnologies.MsSQL).HasColumnName("SQL");
 
 
+               
+
 
             });
+
+
         }
     }
 }

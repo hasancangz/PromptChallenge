@@ -131,7 +131,7 @@ namespace PromptChallengeTest.AuthenticationTest
         {
             var userprofile=await AddAnUsertoDatabase();
 
-            userprofile.Username = "Changed";
+            //userprofile.Username = "Changed";
 
             var stringcontext = new StringContent(JsonSerializer.Serialize(userprofile),Encoding.UTF8,"application/json");
 

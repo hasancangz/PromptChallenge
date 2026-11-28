@@ -19,7 +19,7 @@ namespace PromptChallenge
                 setupAction.Password = new PasswordOptions()
                 {
                     RequireDigit = true,
-                    RequiredLength = 10,
+                    RequiredLength = 8,
                     RequiredUniqueChars = 1
                 };
 
@@ -33,9 +33,14 @@ namespace PromptChallenge
 
                 setupAction.User = new UserOptions()
                 {
-                    RequireUniqueEmail = true
+                    RequireUniqueEmail = true, 
                 };
 
+               
+                
+                
+                
+              
 
 
             }).AddDefaultTokenProviders().AddRoles<IdentityRole>().AddRoleManager<RoleManager<IdentityRole>>().AddEntityFrameworkStores<DbContextPR>();
