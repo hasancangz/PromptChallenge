@@ -8,6 +8,8 @@ using Persistence.Interfaces;
 using Services.Exceptions;
 using Services.Interfaces.ServiceInterface;
 using Services.DTO;
+using System.Buffers.Text;
+using Services.Helpers;
 
 namespace Services.CustomServices
 {
@@ -33,7 +35,7 @@ namespace Services.CustomServices
         public async Task<(string RefreshToken,Guid SessionId)> GetRefreshTokenAndSessionId(string UserId)
         {
 
-            var NewRefreshtoken = CreateRefreshToken();
+            var NewRefreshtoken = GenerateRefreshToken.CreateRefreshToken();
 
             var entityrefreshtoken =await CreateEntityRefreshToken(NewRefreshtoken);
 
@@ -49,7 +51,10 @@ namespace Services.CustomServices
         public async Task<RefreshProcessDtoWithUserId> GetRefreshTokenAndSessionId(Guid sessionId,string refreshtoken)
         {
 
-            var checkrefreshtoken = await tokenRepository.GetRefreshToken(refreshtoken, sessionId);
+            var tokenHash = GenerateRefreshToken.HashingRefreshToken( refreshtoken);
+
+
+            var checkrefreshtoken = await tokenRepository.GetRefreshToken(tokenHash, sessionId);
 
             if (checkrefreshtoken == null)
                 throw new NotFoundRefreshTokenException();
@@ -57,7 +62,7 @@ namespace Services.CustomServices
             checkrefreshtoken.RevokedAt = DateTime.UtcNow;
 
 
-            var NewRefreshToken = CreateRefreshToken();
+            var NewRefreshToken =GenerateRefreshToken.CreateRefreshToken();
 
             var newentityrefreshtoken = await CreateEntityRefreshToken(NewRefreshToken);
 
@@ -87,7 +92,7 @@ namespace Services.CustomServices
                 ExpiresAt = DateTime.UtcNow.AddDays(7),
                 Id = Guid.NewGuid(),
                 RevokedAt = null,
-                TokenHash = NewRefreshtoken,
+                TokenHash = GenerateRefreshToken.HashingRefreshToken(NewRefreshtoken),
             };
 
             await tokenRepository.Add(RefreshToken);
@@ -116,18 +121,7 @@ namespace Services.CustomServices
 
         }
 
-        private string CreateRefreshToken()
-        {
-
-            var bytesform = RandomNumberGenerator.GetBytes(32);
-
-            var sha256 = SHA256.HashData(bytesform);
-
-            var base64form = Base64UrlEncoder.Encode(sha256);
-
-            return base64form;
-          
-        }
+       
 
       
 

@@ -4,11 +4,14 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
 using Persistence.Context;
 using PromptChallengeTest.IntergrationTest;
 using Services.DTO;
 using System;
+using System.Buffers.Text;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
@@ -57,11 +60,14 @@ namespace PromptChallengeTest.AuthenticationTest
 
             var Dto = await GetRefreshTokenAndSessionId();
 
-            var session = await dbContextPR.RefreshTokenSessions.Include(x => x.RefreshTokens.Where(x => x.TokenHash == Dto.RefreshToken)).AsNoTrackingWithIdentityResolution().FirstAsync(x => x.Id == Dto.SessionId);
+            var tokenHash = HashingRefreshToken(Dto.RefreshToken);
+
+
+            var session = await dbContextPR.RefreshTokenSessions.Include(x => x.RefreshTokens.Where(x => x.TokenHash == tokenHash)).AsNoTrackingWithIdentityResolution().FirstAsync(x => x.Id == Dto.SessionId);
 
             Assert.NotNull(session);
 
-            var Currentrefreshtoken = session.RefreshTokens.First(x => x.TokenHash == Dto.RefreshToken);
+            var Currentrefreshtoken = session.RefreshTokens.First(x => x.TokenHash == tokenHash);
 
             Assert.NotNull(Currentrefreshtoken);
 
@@ -100,6 +106,9 @@ namespace PromptChallengeTest.AuthenticationTest
 
             Assert.True(TryStringToGuid);
 
+            var NewtokenHash = HashingRefreshToken(NewrefreshtokenHash);
+
+
 
             var previousrefrehtoken = await dbContextPR.RefreshTokens.FindAsync(Currentrefreshtoken.Id);
 
@@ -107,10 +116,10 @@ namespace PromptChallengeTest.AuthenticationTest
 
             Assert.NotNull(previousrefrehtoken?.RevokedAt);
 
-            Assert.NotEqual(previousrefrehtoken.TokenHash, NewrefreshtokenHash);
+            Assert.NotEqual(previousrefrehtoken.TokenHash, NewtokenHash);
 
 
-            var NewRefreshToken = await dbContextPR.RefreshTokens.Include(x => x.RefreshTokenSession).FirstAsync(x => x.TokenHash == NewrefreshtokenHash && x.SessionID == sessionId);
+            var NewRefreshToken = await dbContextPR.RefreshTokens.Include(x => x.RefreshTokenSession).FirstAsync(x => x.TokenHash == NewtokenHash && x.SessionID == sessionId);
 
             var user = await userManager.FindByNameAsync(Dto.UserName);
 
@@ -128,11 +137,14 @@ namespace PromptChallengeTest.AuthenticationTest
         {
             var Dto = await GetRefreshTokenAndSessionId();
 
-            var session = await dbContextPR.RefreshTokenSessions.Include(x => x.RefreshTokens.Where(x => x.TokenHash == Dto.RefreshToken)).AsNoTrackingWithIdentityResolution().FirstAsync(x => x.Id == Dto.SessionId);
+            var tokenHash = HashingRefreshToken(Dto.RefreshToken);
+
+
+            var session = await dbContextPR.RefreshTokenSessions.Include(x => x.RefreshTokens.Where(x => x.TokenHash == tokenHash)).AsNoTrackingWithIdentityResolution().FirstAsync(x => x.Id == Dto.SessionId);
 
             Assert.NotNull(session);
 
-            var Currentrefreshtoken = session.RefreshTokens.First(x => x.TokenHash == Dto.RefreshToken);
+            var Currentrefreshtoken = session.RefreshTokens.First(x => x.TokenHash == tokenHash);
 
             Assert.NotNull(Currentrefreshtoken);
 
@@ -165,11 +177,14 @@ namespace PromptChallengeTest.AuthenticationTest
         {
             var Dto = await GetRefreshTokenAndSessionId();
 
-            var session = await dbContextPR.RefreshTokenSessions.Include(x => x.RefreshTokens.Where(x => x.TokenHash == Dto.RefreshToken)).AsNoTrackingWithIdentityResolution().FirstAsync(x => x.Id == Dto.SessionId);
+            var tokenHash = HashingRefreshToken(Dto.RefreshToken);
+
+
+            var session = await dbContextPR.RefreshTokenSessions.Include(x => x.RefreshTokens.Where(x => x.TokenHash == tokenHash)).AsNoTrackingWithIdentityResolution().FirstAsync(x => x.Id == Dto.SessionId);
 
             Assert.NotNull(session);
 
-            var Currentrefreshtoken = session.RefreshTokens.First(x => x.TokenHash == Dto.RefreshToken);
+            var Currentrefreshtoken = session.RefreshTokens.First(x => x.TokenHash == tokenHash);
 
             Assert.NotNull(Currentrefreshtoken);
 
@@ -206,11 +221,14 @@ namespace PromptChallengeTest.AuthenticationTest
         {
             var Dto = await GetRefreshTokenAndSessionId();
 
-            var session = await dbContextPR.RefreshTokenSessions.Include(x => x.RefreshTokens.Where(x => x.TokenHash == Dto.RefreshToken)).FirstAsync(x => x.Id == Dto.SessionId);
+
+            var tokenHash = HashingRefreshToken(Dto.RefreshToken);
+
+            var session = await dbContextPR.RefreshTokenSessions.Include(x => x.RefreshTokens.Where(x => x.TokenHash == tokenHash)).FirstAsync(x => x.Id == Dto.SessionId);
 
             Assert.NotNull(session);
 
-            var Currentrefreshtoken = session.RefreshTokens.First(x => x.TokenHash == Dto.RefreshToken);
+            var Currentrefreshtoken = session.RefreshTokens.First(x => x.TokenHash == tokenHash);
 
             Currentrefreshtoken.RevokedAt = DateTime.UtcNow;
            
@@ -246,11 +264,14 @@ namespace PromptChallengeTest.AuthenticationTest
         {
             var Dto = await GetRefreshTokenAndSessionId();
 
-            var session = await dbContextPR.RefreshTokenSessions.Include(x => x.RefreshTokens.Where(x => x.TokenHash == Dto.RefreshToken)).FirstAsync(x => x.Id == Dto.SessionId);
+            var tokenHash = HashingRefreshToken(Dto.RefreshToken);
+
+
+            var session = await dbContextPR.RefreshTokenSessions.Include(x => x.RefreshTokens.Where(x => x.TokenHash == tokenHash)).FirstAsync(x => x.Id == Dto.SessionId);
 
             Assert.NotNull(session);
 
-            var Currentrefreshtoken = session.RefreshTokens.First(x => x.TokenHash == Dto.RefreshToken);
+            var Currentrefreshtoken = session.RefreshTokens.First(x => x.TokenHash == tokenHash);
 
          
 
@@ -389,6 +410,18 @@ namespace PromptChallengeTest.AuthenticationTest
             httpClient.Dispose();
 
             customWebApplicationFactory2.Dispose();
+
+        }
+
+        private  string HashingRefreshToken(string refreshtoken)
+        {
+            var bytes = Base64Url.DecodeFromChars(refreshtoken);
+
+            var sha256 = SHA256.HashData(bytes);
+
+            var hashtobase64 = Base64UrlEncoder.Encode(sha256);
+
+            return hashtobase64;
 
         }
 
