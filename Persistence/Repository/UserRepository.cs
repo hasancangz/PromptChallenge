@@ -72,6 +72,24 @@ namespace Persistence.Repository
 
         }
 
+        public async Task<bool> CheckUserName(string username)
+        {
+
+
+            return await GetQuery().AnyAsync(x => x.UserName == username);
+
+        }
+
+        public async Task<bool> CheckEmail(string email)
+        {
+
+
+            return await GetQuery().AnyAsync(x => x.Email == email);
+
+        }
+
+
+
 
 
 
