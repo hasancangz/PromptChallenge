@@ -41,6 +41,8 @@ builder.SeriLogConfiguration();
 
 builder.Services.Configure<TokenInformation>(builder.Configuration.GetSection("TokenParameters"));
 
+builder.Services.Configure<EmailDto>(builder.Configuration.GetSection("EmailSettings"));
+
 builder.AddGemini(builder.Configuration);
 
 builder.Services.AddMemoryCache();
@@ -59,9 +61,17 @@ builder.Services.AddScoped<IGameService,GameService>();
 builder.ConfigureRateLimit();
 
 
+builder.Services.Configure<UrlInfo>(builder.Configuration.GetSection("AppUrl"));
+
 builder.ConfigureAuthentication();
 
 builder.ConfigureIdentity();
+
+builder.Services.AddScoped<IRegisterService, RegisterService>();
+
+builder.Services.AddScoped<IPendingRegistrationRepository, PendingRegistrationRepository>();
+
+builder.Services.AddScoped<IEmailService, EmailService>();
 
 builder.Services.AddScoped<IRefreshTokenService,RefreshTokenService>();
 

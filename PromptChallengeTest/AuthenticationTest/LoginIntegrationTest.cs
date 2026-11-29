@@ -9,13 +9,8 @@ using Persistence.Interfaces;
 using Persistence.Repository;
 using PromptChallengeTest.IntergrationTest;
 using Services.DTO;
-using System;
-using System.Collections.Generic;
-using System.IdentityModel.Tokens.Jwt;
-using System.Net;
 using System.Text;
 using System.Text.Json;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace PromptChallengeTest.AuthenticationTest
 {
@@ -158,7 +153,7 @@ namespace PromptChallengeTest.AuthenticationTest
       
 
         
-
+        
      
         private async Task<LoginDto> AddAnUsertoDatabase()
         {
@@ -170,7 +165,7 @@ namespace PromptChallengeTest.AuthenticationTest
                 TwoFactorEnabled = true,
                 LockoutEnabled = true,
                 AccessFailedCount = 0,
-                UserName = "Hasancan888",
+                UserName = "testusername",
                 EmailConfirmed = true,
                 Email = "f@gmail.com",
                 ChosenTechnologies = new ChosenTechnologs()
@@ -185,7 +180,7 @@ namespace PromptChallengeTest.AuthenticationTest
             };
 
 
-            var identityresult=await userManager.CreateAsync(userprofile,"Hasancan888!");
+            var identityresult=await userManager.CreateAsync(userprofile,"Test888!");
 
 
 
@@ -195,7 +190,7 @@ namespace PromptChallengeTest.AuthenticationTest
             return new LoginDto()
             {
                 Username = user.UserName,
-                Password = "Hasancan888!"
+                Password = "Test888!"
             };
 
         }

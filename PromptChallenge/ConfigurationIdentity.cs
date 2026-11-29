@@ -20,7 +20,9 @@ namespace PromptChallenge
                 {
                     RequireDigit = true,
                     RequiredLength = 8,
-                    RequiredUniqueChars = 1
+                    RequiredUniqueChars = 1,
+                    RequireLowercase = false,
+                    RequireUppercase = true
                 };
 
                 setupAction.Lockout = new LockoutOptions()
@@ -33,21 +35,13 @@ namespace PromptChallenge
 
                 setupAction.User = new UserOptions()
                 {
-                    RequireUniqueEmail = true, 
+                    RequireUniqueEmail = true,
+                    AllowedUserNameCharacters =
+    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789çğıöşüÇĞİÖŞÜ._-"
                 };
 
-               
-                
-                
-                
-              
-
-
+            
             }).AddDefaultTokenProviders().AddRoles<IdentityRole>().AddRoleManager<RoleManager<IdentityRole>>().AddEntityFrameworkStores<DbContextPR>();
-
-
-
-
         }
     }
 }
