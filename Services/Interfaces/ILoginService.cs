@@ -7,8 +7,8 @@ namespace Services.Interfaces
 {
     public interface ILoginService
     {
-         Task<TokenDto> LoginAsync(string username, string password);
-         Task<TokenDto> RefreshTokenAsync( string CurrentRefreshToken, Guid sessionId);
+         Task<AuthenticationTokenDto> LoginAsync(string username, string password);
+         Task<AuthenticationTokenDto> RefreshTokenAsync( string CurrentRefreshToken, Guid sessionId);
 
 
     }

@@ -7,7 +7,7 @@ namespace Services.Exceptions
 {
     public class NotFoundRefreshTokenException : ClientException
     {
-        public NotFoundRefreshTokenException() : base("Any Active Refresh Token was not found")
+        public NotFoundRefreshTokenException() : base("Your session has expired")
         {
         }
 

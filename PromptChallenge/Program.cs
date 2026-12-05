@@ -49,6 +49,8 @@ builder.Services.AddMemoryCache();
 
 builder.Services.AddEndpointsApiExplorer();
 
+builder.Services.Configure<Aud>(builder.Configuration.GetSection("ClientId"));
+
 builder.ConfigureOutResponseCaching()
     ;
 builder.Services.AddScoped<IGameHistory,GameHistoryService>();
@@ -79,6 +81,8 @@ builder.Services.AddScoped<ITokenService,TokenService>();
 
 builder.Services.AddScoped<IRefreshTokenRepository,RefreshTokenRepository>();
 
+
+builder.Services.AddScoped<VerifyEmailRequest>();
 
 builder.Services.AddScoped<ILoginService, LoginService>();
 

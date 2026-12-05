@@ -13,6 +13,9 @@ namespace Persistence.Interfaces
 
         public Task<int> DeleteToken(string email);
 
+        public  Task<PendingRegistration?> CheckToken(string token, string email);
+
+
 
     }
 }

@@ -23,7 +23,7 @@ namespace Services.CustomServices
         }
 
 
-        public async Task<TokenDto> LoginAsync(string username,string password)
+        public async Task<AuthenticationTokenDto> LoginAsync(string username,string password)
         {
 
 
@@ -48,7 +48,7 @@ namespace Services.CustomServices
             var RefreshTokenAndSessionId=await refreshTokenService.GetRefreshTokenAndSessionId(user.Id);
 
 
-            return new TokenDto()
+            return new AuthenticationTokenDto()
             {
                 AuthenticationToken = token,
                 RefreshToken = RefreshTokenAndSessionId.RefreshToken,
@@ -56,7 +56,7 @@ namespace Services.CustomServices
             };
         }
         
-        public async Task<TokenDto>  RefreshTokenAsync(string CurrentRefreshToken,Guid sessionId)
+        public async Task<AuthenticationTokenDto>  RefreshTokenAsync(string CurrentRefreshToken,Guid sessionId)
         {
 
             var RefreshProcessWithUserId = await refreshTokenService.GetRefreshTokenAndSessionId(sessionId,CurrentRefreshToken);
@@ -66,7 +66,7 @@ namespace Services.CustomServices
 
 
 
-            return new TokenDto()
+            return new AuthenticationTokenDto()
             {
                 AuthenticationToken = token,
                 RefreshToken = RefreshProcessWithUserId.RefreshToken,

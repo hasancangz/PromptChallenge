@@ -27,11 +27,19 @@ namespace Persistence.Repository
             return await GetQuery().AnyAsync(x => x.Email == email);
         }
 
-        public async Task<int> DeleteToken(string email)
+        public async Task<int> DeleteToken(string token)
         {
 
-            return await GetQuery().Where(x => x.Email == email).ExecuteDeleteAsync();
+            return await GetQuery().Where(x => x.Token == token).ExecuteDeleteAsync();
         }
+
+        public async Task<PendingRegistration?> CheckToken(string token,string email)
+        {
+
+            return await GetQuery().FirstOrDefaultAsync(x => x.Token == token && x.Email == email && x.ExpiredTime > DateTime.UtcNow);
+        }
+
+
 
 
     }

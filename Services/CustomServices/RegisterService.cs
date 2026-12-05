@@ -6,6 +6,7 @@ using Microsoft.IdentityModel.Tokens;
 using Persistence.Interfaces;
 using Persistence.Repository;
 using Services.DTO;
+using Services.Exceptions;
 using Services.Helpers;
 using Services.Interfaces;
 using Services.Interfaces.ServiceInterface;
@@ -46,30 +47,30 @@ namespace Services.CustomServices
         {
 
 
-            var emailandtoken = await CreatePendingRegitration(registerDto);
+            var verificationTokenDto = await CreatePendingRegitration(registerDto);
 
-            var email = SendTokenToUser(emailandtoken);
+            var email =SendEmailForConfirm.SendTokenToUser(verificationTokenDto, emailService1, UrlInfo);
         }
     
-        private async Task<EmailAndToken> CreatePendingRegitration(PendingRegistrationDto registerDto)
+        private async Task<VerificationTokenDto> CreatePendingRegitration(PendingRegistrationDto registerDto)
         {
 
             //bool yapılabilir
             var username = await userRepository.CheckUserName(registerDto.Username);
 
             if (username)
-                throw new Exception("bu kullanıcı ismi alınmış");
+                throw new UserNameAlreadyTakenException(registerDto.Username);
 
             var email = await userRepository.CheckEmail(registerDto.Email);
 
             if (email)
-                throw new Exception("email var zaten");
+                throw new EmailAlreadyTakenException(registerDto.Email);
 
 
             var Pendingusername = await pendingRegistrationRepository1.CheckUserName(registerDto.Username);
 
             if (Pendingusername)
-                throw new Exception("Bu kullanıcı adı alınmak üzere");
+                throw new UserNameToBeReceived(registerDto.Username);
 
             var Pendingemail=await pendingRegistrationRepository1.CheckEmail(registerDto.Email);
 
@@ -97,7 +98,7 @@ namespace Services.CustomServices
             await pendingRegistrationRepository1.SaveChanges();
 
 
-            return new EmailAndToken()
+            return new VerificationTokenDto()
             {
 
                 Token = token,
@@ -106,14 +107,28 @@ namespace Services.CustomServices
 
         }
 
-        private async Task SendTokenToUser(EmailAndToken emailAndToken)
+        public async Task AddVerifiedUser(UserTemplate userTemplate)
         {
 
-            var link = $"{UrlInfo.Value.BaseUrl}/verify?token={Uri.EscapeDataString(emailAndToken.Token)}&email={Uri.EscapeDataString(emailAndToken.Email)}";
 
-            await emailService1.SendVerificationEmailAsync(emailAndToken.Email, link);
+            var user = new UserProfile()
+            {
+
+                Email = userTemplate.Email,
+                PasswordHash = userTemplate.PasswordHash,
+                UserName = userTemplate.Username,
+                EmailConfirmed = true,
+                PhoneNumberConfirmed = false,
+                AccessFailedCount = 0,
+                LockoutEnabled = false,
+                TwoFactorEnabled = false,
+            };
 
 
+           var identityresult=await userManager.CreateAsync(user);
+
+            if (!identityresult.Succeeded)
+                throw new UserNotCreated();
         }
 
 

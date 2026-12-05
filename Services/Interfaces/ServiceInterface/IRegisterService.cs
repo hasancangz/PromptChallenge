@@ -8,6 +8,8 @@ namespace Services.Interfaces.ServiceInterface
     public interface IRegisterService
     {
 
+        public Task AddVerifiedUser(UserTemplate userTemplate);
+
         public Task RegisterProcess(PendingRegistrationDto registerDto);
 
     }

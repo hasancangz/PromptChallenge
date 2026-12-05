@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Services.DTO
 {
-    public record TokenDto
+    public record AuthenticationTokenDto
     {
         public string? AuthenticationToken { get; init; }
         public string? RefreshToken { get; init; }

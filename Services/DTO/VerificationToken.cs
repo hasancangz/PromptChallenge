@@ -4,10 +4,10 @@ using System.Text;
 
 namespace Services.DTO
 {
-    public record EmailAndToken
+    public record VerificationTokenDto
     {
 
-        public string Email { get; init; }
         public string Token { get; init; }
+        public string Email { get; init; }
     }
 }

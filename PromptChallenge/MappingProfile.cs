@@ -20,6 +20,8 @@ namespace PromptChallenge
 
             CreateMap<UserProfile, UserProfileDTO>();
 
+            CreateMap<PendingRegistration, UserTemplate>();
+
         }
     }
 }
