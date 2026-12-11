@@ -30,6 +30,8 @@ namespace Persistence.Repository
         public async Task<int> DeleteToken(string token)
         {
 
+            
+
             return await GetQuery().Where(x => x.Token == token).ExecuteDeleteAsync();
         }
 

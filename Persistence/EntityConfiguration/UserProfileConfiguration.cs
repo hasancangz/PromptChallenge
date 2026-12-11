@@ -21,6 +21,8 @@ namespace Persistence.EntityConfiguration
             builder.HasMany(user => user.EvaluvatedPrompts).WithOne(x => x.UserProfile)
                 .HasForeignKey(x => x.UserID).OnDelete(DeleteBehavior.Cascade);
 
+            builder.HasIndex(x => x.UserName);
+
             builder.ComplexProperty(user => user.ChosenTechnologies, buildAction =>
             {
 

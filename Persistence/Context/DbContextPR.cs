@@ -11,7 +11,6 @@ namespace Persistence.Context
         {
         }
 
-
         public DbSet<EvaluvatedPrompt> EvaluvatedPrompts { get; set; }
 
         public DbSet<RefreshToken> RefreshTokens { get; set; }

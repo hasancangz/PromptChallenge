@@ -14,6 +14,8 @@ namespace Persistence.Repository
         protected BaseRepository(DbContextPR dbContext)
         {
             this.dbContext = dbContext;
+
+           
         }
 
         protected IQueryable<TEntity> GetQuery()
