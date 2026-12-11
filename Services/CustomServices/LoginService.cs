@@ -25,13 +25,7 @@ namespace Services.CustomServices
 
         public async Task<AuthenticationTokenDto> LoginAsync(string username,string password)
         {
-
-
-
             var user = await userManager.FindByNameAsync(username);
-
-
-
 
             if (user == null)
                 throw new NotFoundUser();
@@ -43,9 +37,22 @@ namespace Services.CustomServices
                 throw new WrongPassword();
 
 
-            var token=await tokenService.GenerateAuthenticationToken(user.Id);
+            return await TokenProcess(user.Id);
+        }
+        public async Task<AuthenticationTokenDto> LoginAsync(string Id)
+        {
 
-            var RefreshTokenAndSessionId=await refreshTokenService.GetRefreshTokenAndSessionId(user.Id);
+
+            return await TokenProcess(Id);
+
+
+        }
+        private async Task<AuthenticationTokenDto> TokenProcess(string Id)
+        {
+
+            var token = await tokenService.GenerateAuthenticationToken(Id);
+
+            var RefreshTokenAndSessionId = await refreshTokenService.GetRefreshTokenAndSessionId(Id);
 
 
             return new AuthenticationTokenDto()
@@ -54,6 +61,7 @@ namespace Services.CustomServices
                 RefreshToken = RefreshTokenAndSessionId.RefreshToken,
                 SessionId = RefreshTokenAndSessionId.SessionId
             };
+
         }
         
         public async Task<AuthenticationTokenDto>  RefreshTokenAsync(string CurrentRefreshToken,Guid sessionId)

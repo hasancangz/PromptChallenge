@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore.Internal;
 using Services.CustomServices;
 using Services.DTO;
+using Services.Interfaces;
 using Services.Interfaces.ServiceInterface;
 using System;
 using System.Collections.Generic;
@@ -18,25 +19,30 @@ namespace Presentation.Controller
 
         private readonly VerifyEmailRequest verificationService1;
 
-        private readonly  IRegisterService registerService;
+        private readonly  IAddUser addUser;
 
-        public VerificationController(VerifyEmailRequest verificationService,IRegisterService registerService)
+        private readonly ILoginService loginService;
+
+        public VerificationController(VerifyEmailRequest verificationService,IAddUser addUser,ILoginService loginService)
         {
             this.verificationService1 = verificationService;
-            this.registerService = registerService;
+            this.addUser = addUser;
+            this.loginService = loginService;
         }
 
         [HttpPost("verify")]
-        public async Task sdfs([FromBody] VerificationTokenDto  verificationTokenDto)
+        public async Task<AuthenticationTokenDto> VerifyEmail([FromBody] VerificationTokenDto  verificationTokenDto)
         {
 
 
 
             var usertemplate=await verificationService1.VerifyToken(verificationTokenDto);
 
-            await registerService.AddVerifiedUser(usertemplate);
+            var user=await addUser.AddUser(usertemplate);
 
+            var tokendto = await loginService.LoginAsync(user.Id);
 
+            return tokendto;
 
         }
 

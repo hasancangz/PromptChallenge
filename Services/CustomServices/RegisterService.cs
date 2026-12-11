@@ -30,7 +30,6 @@ namespace Services.CustomServices
 
 
 
-
         public RegisterService(UserManager<UserProfile> userManager,IPendingRegistrationRepository pendingRegistrationRepository,IEmailService emailService,UserRepository userRepository,IOptions<UrlInfo> urlinfo)
         { 
             this.userManager = userManager;
@@ -46,12 +45,15 @@ namespace Services.CustomServices
         public async Task RegisterProcess(PendingRegistrationDto registerDto)
         {
 
-
+            
             var verificationTokenDto = await CreatePendingRegitration(registerDto);
 
             var email =SendEmailForConfirm.SendTokenToUser(verificationTokenDto, emailService1, UrlInfo);
         }
+
     
+
+
         private async Task<VerificationTokenDto> CreatePendingRegitration(PendingRegistrationDto registerDto)
         {
 
@@ -107,29 +109,6 @@ namespace Services.CustomServices
 
         }
 
-        public async Task AddVerifiedUser(UserTemplate userTemplate)
-        {
-
-
-            var user = new UserProfile()
-            {
-
-                Email = userTemplate.Email,
-                PasswordHash = userTemplate.PasswordHash,
-                UserName = userTemplate.Username,
-                EmailConfirmed = true,
-                PhoneNumberConfirmed = false,
-                AccessFailedCount = 0,
-                LockoutEnabled = false,
-                TwoFactorEnabled = false,
-            };
-
-
-           var identityresult=await userManager.CreateAsync(user);
-
-            if (!identityresult.Succeeded)
-                throw new UserNotCreated();
-        }
 
 
     }

@@ -1,6 +1,7 @@
 ﻿using Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Services.DTO;
+using Services.Interfaces;
 using Services.Interfaces.ServiceInterface;
 using System;
 using System.Collections.Generic;
@@ -16,11 +17,17 @@ namespace Presentation.Controller
 
         private readonly IRegisterService registerService;
 
+        private readonly IExternalService externalService;
 
-        public RegisterController(IRegisterService registerService)
+        private readonly ILoginService loginService;
+
+
+        public RegisterController(IRegisterService registerService,IExternalService externalService,ILoginService loginService)
         {
 
             this.registerService = registerService;
+            this.externalService = externalService;
+            this.loginService = loginService;
         }
 
 
@@ -29,6 +36,20 @@ namespace Presentation.Controller
         {
 
            await registerService.RegisterProcess(pendingRegistrationDto);
+
+
+        }
+
+        [HttpPost("ExternalRegister")]
+        public async Task<AuthenticationTokenDto> ExternalRegister([FromBody] string credential)
+         {
+
+            var Id=await externalService.RegisterThroughProvider(credential);
+
+            var tokendto = await loginService.LoginAsync(Id);
+
+            return tokendto;
+
 
         }
     }
