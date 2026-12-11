@@ -18,6 +18,10 @@ using Services.Interfaces.ServiceInterface;
 using Persistence.Context;
 using Domain.Entities;
 using Microsoft.AspNetCore.Identity;
+using Persistence.Transaction.Interface;
+using Persistence.Transaction;
+using Services.ExternalProvider;
+using Services.Helpers;
 
 
 
@@ -49,7 +53,7 @@ builder.Services.AddMemoryCache();
 
 builder.Services.AddEndpointsApiExplorer();
 
-builder.Services.Configure<Aud>(builder.Configuration.GetSection("ClientId"));
+builder.Services.Configure<Aud>(builder.Configuration);
 
 builder.ConfigureOutResponseCaching()
     ;
@@ -71,13 +75,22 @@ builder.ConfigureIdentity();
 
 builder.Services.AddScoped<IRegisterService, RegisterService>();
 
+builder.Services.AddTransient<IBeginTransaction,EFBeginTransaction>();
+
 builder.Services.AddScoped<IPendingRegistrationRepository, PendingRegistrationRepository>();
 
 builder.Services.AddScoped<IEmailService, EmailService>();
 
 builder.Services.AddScoped<IRefreshTokenService,RefreshTokenService>();
 
+builder.Services.AddScoped<IExternalProvider, GoogleProvider>();
+
 builder.Services.AddScoped<ITokenService,TokenService>();
+
+builder.Services.AddScoped<IExternalService,ExternalRegisterService>();
+
+builder.Services.AddScoped<IAddUser, AddUserHelper>();
+
 
 builder.Services.AddScoped<IRefreshTokenRepository,RefreshTokenRepository>();
 
