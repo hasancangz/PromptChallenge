@@ -10,10 +10,6 @@ using Services.Exceptions;
 using Services.Helpers;
 using Services.Interfaces;
 using Services.Interfaces.ServiceInterface;
-using System;
-using System.Collections.Generic;
-using System.Security.Cryptography;
-using System.Text;
 
 namespace Services.CustomServices
 {
@@ -24,14 +20,14 @@ namespace Services.CustomServices
 
         private readonly IEmailService emailService1;
 
-        private readonly UserRepository userRepository;
+        private readonly IUserRepository userRepository;
 
         private readonly IOptions<UrlInfo> UrlInfo;
 
 
 
+        public RegisterService(UserManager<UserProfile> userManager,IPendingRegistrationRepository pendingRegistrationRepository,IEmailService emailService,IUserRepository userRepository,IOptions<UrlInfo> urlinfo)
 
-        public RegisterService(UserManager<UserProfile> userManager,IPendingRegistrationRepository pendingRegistrationRepository,IEmailService emailService,UserRepository userRepository,IOptions<UrlInfo> urlinfo)
         { 
             this.userManager = userManager;
             this.pendingRegistrationRepository1 = pendingRegistrationRepository;
@@ -43,7 +39,7 @@ namespace Services.CustomServices
         
 
 
-        public async Task RegisterProcess(PendingRegistrationDto registerDto)
+        public  async Task  RegisterProcess(PendingRegistrationDto registerDto)
         {
 
 

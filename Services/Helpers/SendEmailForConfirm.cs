@@ -18,7 +18,7 @@ namespace Services.Helpers
         internal  static async Task SendTokenToUser(VerificationTokenDto verificationTokenDto, IEmailService emailService1, IOptions<UrlInfo> UrlInfo)
         {
 
-            var link = $"{UrlInfo.Value.BaseUrl}/verify?token={Uri.EscapeDataString(verificationTokenDto.Token)}&email={Uri.EscapeDataString(verificationTokenDto.Email)}";
+             var link = $"{UrlInfo.Value.BaseUrl}/verify?token={Uri.EscapeDataString(verificationTokenDto.Token)}&email={Uri.EscapeDataString(verificationTokenDto.Email)}";
 
             await emailService1.SendVerificationEmailAsync(verificationTokenDto.Email, link);
 

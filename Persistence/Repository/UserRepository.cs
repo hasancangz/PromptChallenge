@@ -12,10 +12,11 @@ using System.Text;
 using Persistence.Context;
 using Domain.Dto;
 using Persistence.FiltersDTO;
+using Persistence.Interfaces;
 
 namespace Persistence.Repository
 {
-    public class UserRepository : BaseRepository<UserProfile>
+    public class UserRepository : BaseRepository<UserProfile>,IUserRepository
     {
 
 
@@ -31,7 +32,7 @@ namespace Persistence.Repository
 
   
 
-        public async Task<IEnumerable>Technology(string Id,ChallengeCategory challengeCategory)
+        public  async Task<IEnumerable>Technology(string Id,ChallengeCategory challengeCategory)
         {
 
           return challengeCategory switch

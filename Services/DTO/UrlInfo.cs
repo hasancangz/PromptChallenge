@@ -7,6 +7,6 @@ namespace Services.DTO
     public record UrlInfo
     {
 
-        public string BaseUrl { get; set; }
+        public virtual string BaseUrl { get; set; }
     }
 }
