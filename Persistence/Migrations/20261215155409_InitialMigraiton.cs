@@ -161,7 +161,7 @@ namespace Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "EvaluvatedPrompts",
+                name: "evaluatedPrompts",
                 columns: table => new
                 {
                     ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -174,9 +174,9 @@ namespace Persistence.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_EvaluvatedPrompts", x => x.ID);
+                    table.PrimaryKey("PK_evaluatedPrompts", x => x.ID);
                     table.ForeignKey(
-                        name: "FK_EvaluvatedPrompts_AspNetUsers_UserID",
+                        name: "FK_evaluatedPrompts_AspNetUsers_UserID",
                         column: x => x.UserID,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
@@ -265,8 +265,8 @@ namespace Persistence.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
-                name: "IX_EvaluvatedPrompts_UserID",
-                table: "EvaluvatedPrompts",
+                name: "IX_evaluatedPrompts_UserID",
+                table: "evaluatedPrompts",
                 column: "UserID");
 
             migrationBuilder.CreateIndex(
@@ -299,7 +299,7 @@ namespace Persistence.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "EvaluvatedPrompts");
+                name: "evaluatedPrompts");
 
             migrationBuilder.DropTable(
                 name: "RefreshTokens");

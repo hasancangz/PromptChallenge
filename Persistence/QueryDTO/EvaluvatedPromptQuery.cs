@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Persistence.FiltersDTO
 {
-    public record  EvaluvatedPromptQuery:BaseQuery
+    public record  evaluatedPromptQuery:BaseQuery
     {
 
        private DateTime startedat;

@@ -6,15 +6,15 @@ using System.Text;
 
 namespace Services.FluentValidation
 {
-    public class EvaluvatedPromptValidation:AbstractValidator<EvaluvatedPrompt>
+    public class evaluatedPromptValidation:AbstractValidator<EvaluatedPrompt>
     {
 
 
-        public EvaluvatedPromptValidation()
+        public evaluatedPromptValidation()
         {
             
 
-            RuleFor(evaluvatedprompt=>evaluvatedprompt.Score).GreaterThanOrEqualTo(0);
+            RuleFor(evaluatedprompt=>evaluatedprompt.Score).GreaterThanOrEqualTo(0);
 
         }
 

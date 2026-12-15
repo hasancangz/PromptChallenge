@@ -10,22 +10,16 @@ namespace Services.AI.ResponseModels
     public record EvaluvatingPromptByAI
     {
 
-        private double RawScore { get; init; }
+        public double RawScore { get; init; }
 
-        public double CurrentScore { get;init; }
+        public string overallFeedback { get;init; }
 
         public EvaluvatingIssue[] Results { get; init; }
 
 
-        [JsonConstructor]
-        public EvaluvatingPromptByAI(ChallengeLevel challengeLevel,double rawscore, EvaluvatingIssue[] evaluvatingIssues)
-        {
+        [JsonIgnore]
+        public double CurrentScore { get; init; }
 
-            this.RawScore = rawscore;
-            this.Results=evaluvatingIssues;
-            CurrentScore = SetCoefficientByLevel(challengeLevel);
-
-        }
 
         public EvaluvatingPromptByAI WithLevel(ChallengeLevel challengeLevel)
         {

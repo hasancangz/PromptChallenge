@@ -45,11 +45,11 @@ namespace Presentaion.Controller
 
         [HttpGet("previouschallenge/{Id}")]
         
-        public async Task<IActionResult> PreviousEvaluvatedPrompt([FromRoute]string Id,[FromQuery] EvaluvatedPromptQuery evaluvatedPromptQuery)
+        public async Task<IActionResult> PreviousevaluatedPrompt([FromRoute]string Id,[FromQuery] evaluatedPromptQuery evaluatedPromptQuery)
         {
 
 
-            var previousprompt = await gameHistory.PreviousEvaluvatedPrompt(Id,evaluvatedPromptQuery);
+            var previousprompt = await gameHistory.PreviousevaluatedPrompt(Id,evaluatedPromptQuery);
 
             return Ok(previousprompt);
 

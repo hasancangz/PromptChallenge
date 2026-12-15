@@ -58,7 +58,7 @@ namespace Persistence.Repository
             {
 
                 UserName = user.UserName,
-                Score = user.EvaluvatedPrompts.Sum(x => x.Score)
+                Score = user.EvaluatedPrompts.Sum(x => x.Score)
                 
             }).AsNoTracking().OrderByDescending(user=>user.Score).ToListAsync();
         }

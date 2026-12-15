@@ -9,50 +9,50 @@ namespace Persistence
     public class EvaluvatingPromptBuilder
     {
 
-        private readonly EvaluvatedPrompt evaluvatedPrompt=new EvaluvatedPrompt();
+        private readonly EvaluatedPrompt evaluatedPrompt=new EvaluatedPrompt();
 
 
         public EvaluvatingPromptBuilder WithScore(double score)
         {
 
-            evaluvatedPrompt.Score = score;
+            evaluatedPrompt.Score = score;
             return this;
         }
         public EvaluvatingPromptBuilder WithUserId(string Id)
         {
 
-            evaluvatedPrompt.UserID = Id;
+            evaluatedPrompt.UserID = Id;
             return this;
         }
         public EvaluvatingPromptBuilder WithStartedTime(DateTime startedtime)
         {
 
-            evaluvatedPrompt.StartedTime = startedtime;
+            evaluatedPrompt.StartedTime = startedtime;
             return this;
         }
         public EvaluvatingPromptBuilder WithFinishedTime(DateTime finishtime)
         {
 
-            evaluvatedPrompt.FinishedTime = finishtime;
+            evaluatedPrompt.FinishedTime = finishtime;
             return this;
         }
         public EvaluvatingPromptBuilder WithChallengeCategory(ChallengeCategory challengeCategory)
         {
 
-            evaluvatedPrompt.ChallengeCategory = challengeCategory;
+            evaluatedPrompt.ChallengeCategory = challengeCategory;
             return this;
         }
         public EvaluvatingPromptBuilder WithChallengeLevel(ChallengeLevel challengeLevel)
         {
 
-            evaluvatedPrompt.ChallengeLevel = challengeLevel;
+            evaluatedPrompt.ChallengeLevel = challengeLevel;
             return this;
         }
 
-        public EvaluvatedPrompt Build()
+        public EvaluatedPrompt Build()
         {
 
-            return evaluvatedPrompt;
+            return evaluatedPrompt;
         }
 
     }

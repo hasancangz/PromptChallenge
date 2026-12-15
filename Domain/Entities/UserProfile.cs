@@ -8,7 +8,7 @@ namespace Domain.Entities
 
 
         public ChosenTechnologs ChosenTechnologies { get; set; } = new();
-        public IEnumerable<EvaluvatedPrompt>? EvaluvatedPrompts { get; set; }
+        public IEnumerable<EvaluatedPrompt>? EvaluatedPrompts { get; set; }
 
 
         public IEnumerable<RefreshTokenSession>? RefreshTokenSessions { get; set; }

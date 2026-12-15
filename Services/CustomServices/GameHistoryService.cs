@@ -17,13 +17,13 @@ namespace Services.CustomServices
 
         private IMapper mapper;
 
-        private IEvaluvatedPromptRepository evaluvatedRepository;
+        private IevaluatedPromptRepository evaluatedRepository;
 
-        public GameHistoryService(UserRepository userRepository,IMapper mapper,IEvaluvatedPromptRepository evaluvatedPromptRepository)
+        public GameHistoryService(UserRepository userRepository,IMapper mapper,IevaluatedPromptRepository evaluatedPromptRepository)
         {
             this.userRepository = userRepository;
             this.mapper = mapper;
-            this.evaluvatedRepository = evaluvatedPromptRepository;
+            this.evaluatedRepository = evaluatedPromptRepository;
         }
 
         public async Task<PagedList<DtoForLeaderBoard>>LeaderBoard(BaseQuery baseQuery)
@@ -41,19 +41,19 @@ namespace Services.CustomServices
             return ToMapPagedList;
         }
 
-        public async Task<PagedList<EvaluvatedPromptDto>> PreviousEvaluvatedPrompt(string Id,EvaluvatedPromptQuery evaluvatedPromptQuery)
+        public async Task<PagedList<evaluatedPromptDto>> PreviousevaluatedPrompt(string Id,evaluatedPromptQuery evaluatedPromptQuery)
         {
 
             //kod tekrarı
 
-            var previousprompt = await evaluvatedRepository.PreviousChallenge(Id,evaluvatedPromptQuery);
+            var previousprompt = await evaluatedRepository.PreviousChallenge(Id,evaluatedPromptQuery);
 
-            var ToMap = mapper.Map<IEnumerable<EvaluvatedPromptDto>>(previousprompt);
+            var ToMap = mapper.Map<IEnumerable<evaluatedPromptDto>>(previousprompt);
 
-            var ToMapPagedList = PagedList<EvaluvatedPromptDto>.MapToPagedList(ToMap, evaluvatedPromptQuery);
+            var ToMapPagedList = PagedList<evaluatedPromptDto>.MapToPagedList(ToMap, evaluatedPromptQuery);
 
             if (ToMapPagedList.Count == 0)
-                throw new NotFoundEvaluvatedPrompt("There doesnt exists any evaluvated prompt yet");
+                throw new NotFoundevaluatedPrompt("There doesnt exists any evaluated prompt yet");
 
             return ToMapPagedList;
 

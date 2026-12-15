@@ -14,6 +14,6 @@ namespace Services.Interfaces
 
         public  Task<PagedList< DtoForLeaderBoard>> LeaderBoard(BaseQuery baseQuery);
 
-        public Task<PagedList<EvaluvatedPromptDto>> PreviousEvaluvatedPrompt(string Id,EvaluvatedPromptQuery evaluvatedPromptQuery);
+        public Task<PagedList<evaluatedPromptDto>> PreviousevaluatedPrompt(string Id,evaluatedPromptQuery evaluatedPromptQuery);
     }
 }

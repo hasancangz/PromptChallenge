@@ -14,7 +14,7 @@ namespace PromptChallenge
         {
 
 
-            CreateMap<EvaluvatedPrompt, EvaluvatedPromptDto>();
+            CreateMap<EvaluatedPrompt, evaluatedPromptDto>();
 
             CreateMap<UserProfile, DtoForLeaderBoard>();
 

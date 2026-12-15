@@ -46,11 +46,11 @@ namespace Presentaion.Controller
 
         }
 
-        [HttpPost("Evaluvate")]
+        [HttpPost("evaluate")]
         [ServiceFilter(typeof(QuestionCacheFilter))]
         [Authorize]
 
-        public async Task<IActionResult> EvaluvatePrompt([FromBody] ChallengeResponse challengeResponse, CancellationToken cancellationToken)
+        public async Task<IActionResult> evaluatePrompt([FromBody] ChallengeResponse challengeResponse, CancellationToken cancellationToken)
         {
 
 
@@ -60,10 +60,10 @@ namespace Presentaion.Controller
 
             var IdClaim = HttpContext.User.Claims.FirstOrDefault(x => x.Type == ClaimTypes.NameIdentifier);
 
-            var EvaluvatedPrompt = await gameService.EvaluvatingPrompt(IdClaim.Value, challengeResponse, cancellationToken);
+            var evaluatedPrompt = await gameService.EvaluvatingPrompt(IdClaim.Value, challengeResponse, cancellationToken);
 
 
-            return Ok(EvaluvatedPrompt);
+            return Ok(evaluatedPrompt);
 
         }
 

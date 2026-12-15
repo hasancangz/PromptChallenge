@@ -7,12 +7,12 @@ using System.Text;
 
 namespace Persistence.Interfaces
 {
-    public interface IEvaluvatedPromptRepository:IBaseRepositroy<EvaluvatedPrompt>
+    public interface IevaluatedPromptRepository:IBaseRepositroy<EvaluatedPrompt>
     {
 
 
 
-        public Task<IEnumerable<EvaluvatedPrompt>> PreviousChallenge(string Id,EvaluvatedPromptQuery evaluvatedPromptQuery);
+        public Task<IEnumerable<EvaluatedPrompt>> PreviousChallenge(string Id,evaluatedPromptQuery evaluatedPromptQuery);
 
     }
 }

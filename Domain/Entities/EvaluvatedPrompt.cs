@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Domain.Entities
 {
-    public class EvaluvatedPrompt
+    public class EvaluatedPrompt
     {
 
         public Guid ID { get; set; }

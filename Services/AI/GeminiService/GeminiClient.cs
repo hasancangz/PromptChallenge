@@ -77,10 +77,13 @@ namespace Services.AI.GeminiService
 
             // text içindeki JSON metni, istenen Y C# tipine deserialize edilir.
 
+           
+
             var responseAsObject = JsonSerializer.Deserialize<Y>(geminiresponse.Candidates[0].Content.Parts[0].Text, opt);
 
             return responseAsObject;
         }
+
 
         //jsonda dolaima,jsondocumnet,jsonnode 
     }

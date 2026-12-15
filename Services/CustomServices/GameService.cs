@@ -27,17 +27,17 @@ namespace Services.CustomServices
         private readonly ILogger _logger;
         private IMemoryCache memoryCache;
         private IMapper _mapper;
-        private IEvaluvatedPromptRepository evaluvatedRepository;
+        private IevaluatedPromptRepository evaluatedRepository;
         private UserRepository _userRepository;
         private IAIClient _AIClient;
 
-        public GameService(ILogger<GameService> logger, IMapper mapper, UserRepository userManager, IAIClient aIClient, IMemoryCache memoryCache,IEvaluvatedPromptRepository evaluvatedPromptRepository)
+        public GameService(ILogger<GameService> logger, IMapper mapper, UserRepository userManager, IAIClient aIClient, IMemoryCache memoryCache,IevaluatedPromptRepository evaluatedPromptRepository)
         {
             this._mapper = mapper;
             this._logger = logger;
             this._userRepository = userManager;
             this._AIClient = aIClient;
-            this.evaluvatedRepository = evaluvatedPromptRepository;
+            this.evaluatedRepository = evaluatedPromptRepository;
             this.memoryCache = memoryCache;
         }
 
@@ -81,14 +81,14 @@ namespace Services.CustomServices
             EvaluvatingPromptByAI evaluvatingPromptByAI = AIresponse.WithLevel(challengeState.ChallengeLevel);
 
 
-            var evaluvatedPrompt = CreatingEvaluvatedPrompt(Id, evaluvatingPromptByAI, challengeState);
+            var evaluatedPrompt = CreatingevaluatedPrompt(Id, evaluvatingPromptByAI, challengeState);
 
 
 
 
-            await evaluvatedRepository.Add(evaluvatedPrompt);
+            await evaluatedRepository.Add(evaluatedPrompt);
 
-            await evaluvatedRepository.SaveChanges();
+            await evaluatedRepository.SaveChanges();
 
 
 
@@ -111,7 +111,7 @@ namespace Services.CustomServices
 
         }
 
-        private EvaluvatedPrompt CreatingEvaluvatedPrompt(string Id, EvaluvatingPromptByAI evaluvatingPromptByAI, ChallengeState challengeState)
+        private EvaluatedPrompt CreatingevaluatedPrompt(string Id, EvaluvatingPromptByAI evaluvatingPromptByAI, ChallengeState challengeState)
         {
 
 

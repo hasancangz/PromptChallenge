@@ -54,7 +54,7 @@ builder.Services.AddScoped<IGameHistory,GameHistoryService>();
 
 builder.Services.AddAutoMapper(x=>x.AddProfile<MappingProfile>());
 
-builder.Services.AddScoped<IEvaluvatedPromptRepository,EvaluvatedRepository>();
+builder.Services.AddScoped<IevaluatedPromptRepository,evaluatedRepository>();
 
 builder.Services.AddScoped<UserRepository>();
 

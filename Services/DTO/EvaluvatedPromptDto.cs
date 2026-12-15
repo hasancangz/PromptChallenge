@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Services.DTO
 {
-    public record EvaluvatedPromptDto
+    public record evaluatedPromptDto
     {
 
        

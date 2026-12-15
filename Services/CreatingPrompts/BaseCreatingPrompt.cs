@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json;
 
 namespace Services.CreatingPrompts
 {
@@ -33,10 +34,11 @@ namespace Services.CreatingPrompts
         {{creatingQuestionResult.Scenario}}
 
         Code (groups):
-        {{creatingQuestionResult.Groups}}
+        {{JsonSerializer.Serialize(creatingQuestionResult.Groups)}}
 
         Issues (ground truth, not shown to the user):
-        {{creatingQuestionResult.issues}}
+        {{JsonSerializer.Serialize(creatingQuestionResult.issues)}}
+
 
         User's answer:
         {{UserResponse}}
@@ -174,8 +176,8 @@ namespace Services.CreatingPrompts
         The JSON must follow this structure:
 
         "{
-          "totalScore": 53,
-          "results": [
+          "RawScore": 53,
+          "Results": [
             {
               "issueId": "ISSUE-001",
               "status": "resolved",

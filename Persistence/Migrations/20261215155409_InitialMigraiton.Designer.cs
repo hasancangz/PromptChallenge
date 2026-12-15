@@ -26,7 +26,7 @@ namespace Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Domain.Entities.EvaluvatedPrompt", b =>
+            modelBuilder.Entity("Domain.Entities.evaluatedPrompt", b =>
                 {
                     b.Property<Guid>("ID")
                         .ValueGeneratedOnAdd()
@@ -56,7 +56,7 @@ namespace Persistence.Migrations
 
                     b.HasIndex("UserID");
 
-                    b.ToTable("EvaluvatedPrompts");
+                    b.ToTable("evaluatedPrompts");
                 });
 
             modelBuilder.Entity("Domain.Entities.RefreshToken", b =>
@@ -342,10 +342,10 @@ namespace Persistence.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("Domain.Entities.EvaluvatedPrompt", b =>
+            modelBuilder.Entity("Domain.Entities.evaluatedPrompt", b =>
                 {
                     b.HasOne("Domain.Entities.UserProfile", "UserProfile")
-                        .WithMany("EvaluvatedPrompts")
+                        .WithMany("evaluatedPrompts")
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -433,7 +433,7 @@ namespace Persistence.Migrations
 
             modelBuilder.Entity("Domain.Entities.UserProfile", b =>
                 {
-                    b.Navigation("EvaluvatedPrompts");
+                    b.Navigation("evaluatedPrompts");
 
                     b.Navigation("RefreshTokenSessions");
                 });

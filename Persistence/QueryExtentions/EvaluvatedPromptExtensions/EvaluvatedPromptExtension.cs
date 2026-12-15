@@ -6,12 +6,12 @@ using Domain.Entities;
 using Domain.Enums;
 using System.ComponentModel;
 
-namespace Persistence.QueryExtentions.EvaluvatedPromptExtension
+namespace Persistence.QueryExtentions.evaluatedPromptExtension
 {
-    public static class EvaluvatedPromptExtension
+    public static class evaluatedPromptExtension
     {
 
-        public static IQueryable<EvaluvatedPrompt> Searching(this IQueryable<EvaluvatedPrompt> IQuery,ChallengeCategory? nameofchallenge)
+        public static IQueryable<EvaluatedPrompt> Searching(this IQueryable<EvaluatedPrompt> IQuery,ChallengeCategory? nameofchallenge)
         { 
 
             if (nameofchallenge is null)
@@ -24,7 +24,7 @@ namespace Persistence.QueryExtentions.EvaluvatedPromptExtension
               
         }
 
-        public static IQueryable<EvaluvatedPrompt> FilterByDate(this IQueryable<EvaluvatedPrompt> query,DateTime? startedAt,DateTime? finishedAt)
+        public static IQueryable<EvaluatedPrompt> FilterByDate(this IQueryable<EvaluatedPrompt> query,DateTime? startedAt,DateTime? finishedAt)
         {
 
             if (startedAt.HasValue && !finishedAt.HasValue)

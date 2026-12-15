@@ -17,25 +17,7 @@ namespace PromptChallenge
 
             webApplicationBuilder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, option =>
             {
-                option.Events = new JwtBearerEvents
-                {
-                    OnMessageReceived = ctx =>
-                    {
-                        Console.WriteLine("AUTH HEADER: " + ctx.Request.Headers.Authorization);
-                        return Task.CompletedTask;
-                    },
-                    OnAuthenticationFailed = ctx =>
-                    {
-                        Console.WriteLine("FAILED: " + ctx.Exception.Message);
-                        return Task.CompletedTask;
-                    },
-                    OnTokenValidated = ctx =>
-                    {
-                        Console.WriteLine("VALIDATED: " + ctx.Principal?.Identity?.Name);
-                        return Task.CompletedTask;
-                    }
-                };
-
+   
 
                 var tokenSection = webApplicationBuilder.Configuration.GetSection("TokenParameters");
 

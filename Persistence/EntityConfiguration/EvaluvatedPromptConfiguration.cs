@@ -9,9 +9,9 @@ using System.Text;
 
 namespace Persistence.EntityConfiguration
 {
-    public class EvaluvatedPromptConfiguration : IEntityTypeConfiguration<EvaluvatedPrompt>
+    public class evaluatedPromptConfiguration : IEntityTypeConfiguration<EvaluatedPrompt>
     {
-        public void Configure(EntityTypeBuilder<EvaluvatedPrompt> builder)
+        public void Configure(EntityTypeBuilder<EvaluatedPrompt> builder)
         {
 
            

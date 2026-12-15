@@ -4,9 +4,9 @@ using System.Text;
 
 namespace Services.Exceptions
 {
-    public class NotFoundEvaluvatedPrompt : ClientException
+    public class NotFoundevaluatedPrompt : ClientException
     {
-        public NotFoundEvaluvatedPrompt(string? message) : base(message)
+        public NotFoundevaluatedPrompt(string? message) : base(message)
         {
         }
 
