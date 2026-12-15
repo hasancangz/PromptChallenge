@@ -8,13 +8,13 @@ namespace Services.DTO
     {
 
 
-        public virtual string? Issuer { get; init; }
+        public  string? Issuer { get; init; }
 
-        public virtual string? Audience { get; init; }
+        public  string? Audience { get; init; }
 
-        public virtual TimeSpan Expiration { get; init; }
+        public  TimeSpan Expiration { get; init; }
 
-        public virtual string? Key { get; init; }
+        public  string? Key { get; init; }
 
 
 

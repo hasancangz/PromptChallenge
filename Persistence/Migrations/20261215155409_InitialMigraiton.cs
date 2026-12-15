@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class mig_1 : Migration
+    public partial class InitialMigraiton : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -30,10 +30,10 @@ namespace Persistence.Migrations
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    ChosenTechnologies_BackendTechonolgy = table.Column<string>(type: "nvarchar(max)", nullable: false, defaultValue: "AspNetCore"),
-                    ChosenTechnologies_ORMTechnology = table.Column<string>(type: "nvarchar(max)", nullable: false, defaultValue: "EF"),
-                    ChosenTechnologies_ProgramingTechnology = table.Column<string>(type: "nvarchar(max)", nullable: false, defaultValue: "CSharp"),
-                    ChosenTechnologies_SQLTechnology = table.Column<string>(type: "nvarchar(max)", nullable: false, defaultValue: "MsSQL"),
+                    Backend = table.Column<string>(type: "nvarchar(max)", nullable: false, defaultValue: "AspNetCore"),
+                    ORM = table.Column<string>(type: "nvarchar(max)", nullable: false, defaultValue: "EF"),
+                    ProgrammingLanguage = table.Column<string>(type: "nvarchar(max)", nullable: false, defaultValue: "CSharp"),
+                    SQL = table.Column<string>(type: "nvarchar(max)", nullable: false, defaultValue: "MsSQL"),
                     UserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
                     NormalizedUserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
                     Email = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
@@ -164,8 +164,7 @@ namespace Persistence.Migrations
                 name: "EvaluvatedPrompts",
                 columns: table => new
                 {
-                    ID = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     StartedTime = table.Column<DateTime>(type: "datetime2", nullable: false),
                     FinishedTime = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ChallengeCategory = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -180,6 +179,48 @@ namespace Persistence.Migrations
                         name: "FK_EvaluvatedPrompts_AspNetUsers_UserID",
                         column: x => x.UserID,
                         principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "RefreshTokenSessions",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    LastActiveAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_RefreshTokenSessions", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_RefreshTokenSessions_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "RefreshTokens",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    TokenHash = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    SessionID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    ExpiresAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    RevokedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_RefreshTokens", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_RefreshTokens_RefreshTokenSessions_SessionID",
+                        column: x => x.SessionID,
+                        principalTable: "RefreshTokenSessions",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -227,6 +268,16 @@ namespace Persistence.Migrations
                 name: "IX_EvaluvatedPrompts_UserID",
                 table: "EvaluvatedPrompts",
                 column: "UserID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_RefreshTokens_SessionID",
+                table: "RefreshTokens",
+                column: "SessionID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_RefreshTokenSessions_UserId",
+                table: "RefreshTokenSessions",
+                column: "UserId");
         }
 
         /// <inheritdoc />
@@ -251,7 +302,13 @@ namespace Persistence.Migrations
                 name: "EvaluvatedPrompts");
 
             migrationBuilder.DropTable(
+                name: "RefreshTokens");
+
+            migrationBuilder.DropTable(
                 name: "AspNetRoles");
+
+            migrationBuilder.DropTable(
+                name: "RefreshTokenSessions");
 
             migrationBuilder.DropTable(
                 name: "AspNetUsers");

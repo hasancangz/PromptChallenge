@@ -76,6 +76,9 @@ namespace Services.CustomServices
 
             var roles = await userManager1.GetRolesAsync(user);
 
+            var Idclaim = new Claim(ClaimTypes.NameIdentifier, Id);
+
+            Listofclaims.Add(Idclaim);
 
            foreach (var claim in claims)
             {

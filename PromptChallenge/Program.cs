@@ -18,6 +18,7 @@ using Services.Interfaces.ServiceInterface;
 using Persistence.Context;
 using Domain.Entities;
 using Microsoft.AspNetCore.Identity;
+using Presentaion.Filters;
 
 
 
@@ -52,18 +53,22 @@ builder.ConfigureOutResponseCaching()
 builder.Services.AddScoped<IGameHistory,GameHistoryService>();
 
 builder.Services.AddAutoMapper(x=>x.AddProfile<MappingProfile>());
+
 builder.Services.AddScoped<IEvaluvatedPromptRepository,EvaluvatedRepository>();
+
 builder.Services.AddScoped<UserRepository>();
+
 builder.Services.AddScoped<IGameService,GameService>();
 
 builder.ConfigureRateLimit();
-
+builder.Services.AddSingleton<QuestionCacheFilter>();
 
 builder.ConfigureAuthentication();
 
 builder.ConfigureIdentity();
 
 builder.Services.AddScoped<IRefreshTokenService,RefreshTokenService>();
+
 
 builder.Services.AddScoped<ITokenService,TokenService>();
 
@@ -129,7 +134,5 @@ app.UseRateLimiter();
 app.UseOutputCache();
 
 app.MapControllers(); 
-
-//app.UseMiddleware<AddIdtoItemsMiddleware>(); // ✅ Sonra middleware
 
 app.Run();

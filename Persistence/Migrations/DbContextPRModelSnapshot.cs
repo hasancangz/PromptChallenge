@@ -18,7 +18,7 @@ namespace Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -162,6 +162,8 @@ namespace Persistence.Migrations
 
                     b.ComplexProperty(typeof(Dictionary<string, object>), "ChosenTechnologies", "Domain.Entities.UserProfile.ChosenTechnologies#ChosenTechnologs", b1 =>
                         {
+                            b1.IsRequired();
+
                             b1.Property<string>("BackendTechonolgy")
                                 .IsRequired()
                                 .ValueGeneratedOnAdd()

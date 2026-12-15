@@ -9,10 +9,5 @@ namespace Services.DTO
 
      
         public string ClientResponse{ get; init; }
-
-        public ChallengeResponse(string ClientResponse)
-        {
-            this.ClientResponse = ClientResponse;
-        }
     }
 }

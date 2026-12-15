@@ -15,6 +15,8 @@ using Services.Exceptions;
 using Services.Factory;
 using Services.Helpers;
 using Services.Interfaces;
+using System.Data;
+using System.Text.Json;
 
 
 namespace Services.CustomServices
@@ -29,12 +31,13 @@ namespace Services.CustomServices
         private UserRepository _userRepository;
         private IAIClient _AIClient;
 
-        public GameService(ILogger<GameService> logger, IMapper mapper, UserRepository userManager, IAIClient aIClient, IMemoryCache memoryCache)
+        public GameService(ILogger<GameService> logger, IMapper mapper, UserRepository userManager, IAIClient aIClient, IMemoryCache memoryCache,IEvaluvatedPromptRepository evaluvatedPromptRepository)
         {
             this._mapper = mapper;
             this._logger = logger;
             this._userRepository = userManager;
             this._AIClient = aIClient;
+            this.evaluvatedRepository = evaluvatedPromptRepository;
             this.memoryCache = memoryCache;
         }
 
@@ -52,7 +55,7 @@ namespace Services.CustomServices
 
 
 
-            memoryCache.Set($"question_{Id}", challengeState, challengeState.ExpiredAt.AddMinutes(1));
+            memoryCache.Set($"question_{Id}", challengeState, challengeState.ExpiredAt.AddMinutes(60));
 
             return challengeState;
 
@@ -102,7 +105,7 @@ namespace Services.CustomServices
             DateTime expiredtime = AssignTime.CreatingTimeState(gameDetails.ChallengeLevel);
 
 
-            ChallengeState challengeState = new ChallengeState(DateTime.Now, expiredtime, gameDetails.ChallengeLevel, AIresponse, gameDetails.ChallengeCategory);
+            ChallengeState challengeState = new ChallengeState(DateTime.UtcNow, expiredtime, gameDetails.ChallengeLevel, AIresponse, gameDetails.ChallengeCategory);
 
             return challengeState;
 

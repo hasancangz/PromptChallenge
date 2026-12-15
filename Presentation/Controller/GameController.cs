@@ -6,6 +6,8 @@ using Presentaion.Filters;
 using Services.Interfaces;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Net.Http.Headers;
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 namespace Presentaion.Controller
 {
 
@@ -24,37 +26,46 @@ namespace Presentaion.Controller
 
 
 
-        [EnableRateLimiting("login")]
 
-        [HttpPost("{Id}")]
-        public async Task<IActionResult> StartGame([FromRoute] string Id, [FromBody] GameDetails gameDetails, CancellationToken cancellationToken)
+        [HttpPost("Start")]
+
+        [Authorize]
+        public async Task<IActionResult> StartGame([FromBody] GameDetails gameDetails, CancellationToken cancellationToken)
         {
 
-            HttpContext.Items.TryGetValue("User_Id", out object value);
+            if (HttpContext.User == null)
+                    return Unauthorized();
 
-       
+            var IdClaim = HttpContext.User.Claims.FirstOrDefault(x => x.Type == ClaimTypes.NameIdentifier);
 
-            var challengestate = await gameService.StartedGame((string)value, gameDetails, cancellationToken);
-            //var challengestate = await gameService.StartedGame(Id, gameDetails, cancellationToken);
 
+            var challengestate = await gameService.StartedGame(
+            IdClaim.Value, gameDetails, cancellationToken);
 
             return Ok(challengestate);
 
         }
 
-        //        [HttpPost]
-        //        [ServiceFilter(typeof(QuestionCacheFilter))]
-        //        public async Task<IActionResult> EvaluvatePrompt([FromBody] ChallengeResponse challengeResponse, CancellationToken cancellationToken)
-        //        {
+        [HttpPost("Evaluvate")]
+        [ServiceFilter(typeof(QuestionCacheFilter))]
+        [Authorize]
 
-        //            HttpContext.Items.TryGetValue("User_Id", out object value);
-
-        //            var EvaluvatedPrompt = await gameService.EvaluvatingPrompt((string)value, challengeResponse, cancellationToken);
+        public async Task<IActionResult> EvaluvatePrompt([FromBody] ChallengeResponse challengeResponse, CancellationToken cancellationToken)
+        {
 
 
-        //            return Ok(EvaluvatedPrompt);
+            if (HttpContext.User == null)
+                return Unauthorized();
 
-        //        }
+
+            var IdClaim = HttpContext.User.Claims.FirstOrDefault(x => x.Type == ClaimTypes.NameIdentifier);
+
+            var EvaluvatedPrompt = await gameService.EvaluvatingPrompt(IdClaim.Value, challengeResponse, cancellationToken);
+
+
+            return Ok(EvaluvatedPrompt);
+
+        }
 
 
     }

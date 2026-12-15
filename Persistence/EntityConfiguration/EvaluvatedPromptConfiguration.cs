@@ -2,6 +2,7 @@
 using Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Persistence.Converter;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -16,7 +17,7 @@ namespace Persistence.EntityConfiguration
            
 
 
-            builder.Property(x => x.ChallengeCategory).HasConversion(c => c.ToString(), strg => Enum.Parse<ChallengeCategory>(strg));
+            builder.Property(x => x.ChallengeCategory).HasConversion(new ConverterEnumtoString<ChallengeCategory>());
 
             builder.Ignore(x=>x.ElapsedMs);
 

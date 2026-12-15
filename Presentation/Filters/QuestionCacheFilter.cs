@@ -1,8 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.DependencyInjection;
 using Services.DTO;
+using System.Security.Claims;
 
 namespace Presentaion.Filters
 {
@@ -17,33 +19,45 @@ namespace Presentaion.Filters
         public void OnResourceExecuted(ResourceExecutedContext context)
         {
 
-
-            
-            var memoryCache = context.HttpContext.RequestServices.GetRequiredService<IMemoryCache>();
-
-            context.HttpContext.Items.TryGetValue("User_Id", out object value);
-
-
-            var challengestate=memoryCache.Get<ChallengeState>($"question_{value.ToString()}");
-
-
-            if (challengestate is null)
-                context.Result = new NotFoundObjectResult("Any active question was not found");
-           
-            if(DateTime.UtcNow > challengestate.ExpiredAt)
-            {
-                context.Result = new ObjectResult("Time was out")
-                {
-                    StatusCode=408,   
-                };
-            }
+        
         }
 
 
 
         public void OnResourceExecuting(ResourceExecutingContext context)
         {
-            throw new NotImplementedException();
+
+            var memoryCache = context.HttpContext.RequestServices.GetRequiredService<IMemoryCache>();
+
+            if (context.HttpContext.User == null)
+                context.Result = new UnauthorizedResult();
+
+            var IdClaim = context.HttpContext.User.Claims.FirstOrDefault(x => x.Type == ClaimTypes.NameIdentifier);
+
+            var idClaim = context.HttpContext.User?.FindFirst(ClaimTypes.NameIdentifier);
+            if (idClaim is null)
+            {
+                context.Result = new UnauthorizedResult();
+                return;
+            }
+
+            var challengestate = memoryCache.Get<ChallengeState>($"question_{IdClaim.Value}");
+
+
+            if (challengestate is null)
+            {
+                context.Result = new NotFoundObjectResult("Any active question was not found");
+                return;
+            }
+
+
+            if (DateTime.UtcNow > challengestate.ExpiredAt)
+            {
+                context.Result = new ObjectResult("Time was out")
+                {
+                    StatusCode = 408,
+                };
+            }
         }
     }
 }
